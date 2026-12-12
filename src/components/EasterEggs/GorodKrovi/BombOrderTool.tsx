@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import {
   Description,
   Dialog,
@@ -62,14 +62,14 @@ export default function BombOrderTool() {
   const [showWordsHelp, setShowWordsHelp] = useState(false);
   const recognitionRef = useRef<any>(null);
 
-  const isIOS =
-    typeof navigator !== "undefined" &&
-    /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const [isSpeechSupported, setSpeechSupported] = useState(false);
 
-  const isSpeechSupported =
-    typeof window !== "undefined" &&
-    ("SpeechRecognition" in window || "webkitSpeechRecognition" in window) &&
-    !isIOS;
+  useEffect(() => {
+    setSpeechSupported(
+      ("SpeechRecognition" in window || "webkitSpeechRecognition" in window) &&
+        !/iPhone|iPad|iPod/i.test(navigator.userAgent)
+    );
+  }, []);
 
   const handleVoiceStart = () => {
     const SpeechRecognition =
