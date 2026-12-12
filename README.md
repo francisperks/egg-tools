@@ -1,5 +1,7 @@
 # 🧟‍♂️ CoD Zombies Easter Egg Tools
 
+[Open Egg Tools in your browser](https://eggs.fran.zip/)
+
 A collection of tools to help complete **Call of Duty Zombies** story Easter Eggs, starting with **Gorod Krovi** from Black Ops 3. Whether you're defusing bombs or solving valve puzzles, this app gives you everything you need in one place.
 
 ## 🔧 Current Features
